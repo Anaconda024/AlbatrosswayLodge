@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Albatrossways Lodge – Fourways, Sandton</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bark:    #3B2A1A;
+    --soil:    #6B4C2A;
+    --clay:    #A67C52;
+    --sand:    #C9A87C;
+    --cream:   #F4EDE0;
+    --linen:   #EDE3D2;
+    --sage:    #7A8C6A;
+    --moss:    #4E5E3B;
+    --fern:    #3A4C2C;
+    --white:   #FDFAF5;
+    --charcoal:#2A1F14;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--charcoal);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(59,42,26,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(201,168,124,0.25);
+    transition: padding .3s;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--sand);
+    letter-spacing: .06em;
+    text-decoration: none;
+  }
+  .nav-logo span { font-style: italic; color: var(--clay); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--linen); text-decoration: none; transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--sand); }
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-toggle span { width: 24px; height: 2px; background: var(--sand); display: block; transition: all .3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--bark) 0%, var(--fern) 60%, var(--moss) 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 5rem;
+  }
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 40%, rgba(166,124,82,.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 75% 70%, rgba(74,92,43,.22) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--sand); border: 1px solid rgba(201,168,124,.4);
+    padding: .45rem 1.4rem; border-radius: 2rem; margin-bottom: 2rem;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--cream);
+    animation: fadeUp .9s .15s ease both;
+  }
+  .hero-title em { color: var(--sand); font-style: italic; }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(244,237,224,.72);
+    margin-top: 1.2rem; max-width: 560px;
+    animation: fadeUp 1s .3s ease both;
+  }
+  .hero-cta {
+    margin-top: 2.8rem; display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 1s .45s ease both;
+  }
+  .btn-primary {
+    background: var(--clay); color: var(--white);
+    padding: .85rem 2.4rem; border-radius: 4px;
+    font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: background .25s, transform .2s;
+  }
+  .btn-primary:hover { background: var(--sand); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--sand);
+    padding: .85rem 2.4rem; border-radius: 4px;
+    font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid rgba(201,168,124,.5);
+    transition: border-color .25s, color .25s, transform .2s;
+  }
+  .btn-outline:hover { border-color: var(--sand); color: var(--cream); transform: translateY(-2px); }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    animation: fadeUp 1s .8s ease both;
+  }
+  .scroll-hint span { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(244,237,224,.5); }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(201,168,124,.6), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+
+  /* Floating leaf ornaments */
+  .leaf-ornament {
+    position: absolute; opacity: .08; pointer-events: none;
+    font-size: 8rem; color: var(--sage);
+  }
+  .leaf-ornament.l1 { top: 15%; left: 5%; transform: rotate(-30deg); }
+  .leaf-ornament.l2 { bottom: 10%; right: 6%; transform: rotate(40deg); font-size: 12rem; }
+
+  /* ── FACILITIES ── */
+  #facilities {
+    background: var(--linen);
+    padding: 6rem 4rem;
+  }
+  .section-label {
+    font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--clay); margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15; color: var(--bark);
+    margin-bottom: 1.5rem;
+  }
+  .section-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--clay), var(--sand));
+    margin-bottom: 2.5rem;
+  }
+
+  .facilities-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .facility-card {
+    background: var(--white);
+    border-radius: 8px; padding: 1.8rem 1.5rem;
+    border: 1px solid rgba(166,124,82,.15);
+    transition: transform .25s, box-shadow .25s;
+    display: flex; flex-direction: column; align-items: flex-start; gap: .8rem;
+  }
+  .facility-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59,42,26,.1); }
+  .facility-icon { font-size: 1.8rem; }
+  .facility-name { font-size: .9rem; font-weight: 500; color: var(--bark); }
+  .facility-desc { font-size: .8rem; color: var(--soil); line-height: 1.5; }
+
+  /* ── GALLERY ── */
+  #gallery { padding: 6rem 0; background: var(--bark); }
+  .gallery-header { text-align: center; padding: 0 2rem 3.5rem; }
+  .gallery-header .section-label { color: var(--sand); }
+  .gallery-header .section-title { color: var(--cream); }
+  .gallery-header .section-divider { margin: 0 auto 0; }
+
+  .gallery-track-wrap { overflow: hidden; }
+  .gallery-track {
+    display: flex; gap: 1.2rem;
+    animation: galleryScroll 30s linear infinite;
+    width: max-content;
+  }
+  .gallery-track:hover { animation-play-state: paused; }
+  .gallery-item {
+    width: 340px; height: 240px; border-radius: 8px; overflow: hidden;
+    flex-shrink: 0; cursor: pointer; position: relative;
+  }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .5s;
+  }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(59,42,26,.5) 0%, transparent 50%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .gallery-item:hover::after { opacity: 1; }
+
+  /* Lightbox */
+  #lightbox {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(20,13,7,.92); align-items: center; justify-content: center;
+  }
+  #lightbox.active { display: flex; }
+  #lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+  #lightbox-close {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 2rem; color: var(--sand); cursor: pointer; background: none; border: none;
+  }
+
+  /* ── LOCATION ── */
+  #location { background: var(--cream); padding: 6rem 4rem; }
+  .location-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .location-info p { color: var(--soil); line-height: 1.8; margin-bottom: 1rem; }
+  .location-pill {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: var(--linen); border: 1px solid rgba(166,124,82,.25);
+    padding: .5rem 1.1rem; border-radius: 2rem; font-size: .8rem;
+    color: var(--bark); margin: .3rem .2rem; white-space: nowrap;
+  }
+  .map-embed {
+    border-radius: 12px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(59,42,26,.18);
+    height: 320px;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: 0; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--fern); padding: 6rem 4rem; }
+  #reviews .section-label { color: var(--sand); }
+  #reviews .section-title { color: var(--cream); }
+  #reviews .section-divider { background: linear-gradient(to right, var(--sand), transparent); }
+
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.8rem; margin-top: 3rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(201,168,124,.2);
+    border-radius: 12px; padding: 2rem;
+    backdrop-filter: blur(6px);
+    transition: transform .25s, background .25s;
+  }
+  .review-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.12); }
+  .review-stars { color: #F5C842; font-size: 1rem; letter-spacing: .1em; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; color: var(--linen); line-height: 1.7; margin-bottom: 1.4rem;
+    font-style: italic;
+  }
+  .review-author { display: flex; align-items: center; gap: .8rem; }
+  .review-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--clay); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--white);
+    flex-shrink: 0;
+  }
+  .review-name { font-size: .85rem; font-weight: 500; color: var(--sand); }
+  .review-date { font-size: .75rem; color: rgba(201,168,124,.6); }
+  .review-google-link {
+    display: inline-flex; align-items: center; gap: .5rem;
+    margin-top: 2.5rem; color: var(--sand); font-size: .8rem;
+    letter-spacing: .1em; text-transform: uppercase; text-decoration: none;
+    border-bottom: 1px solid rgba(201,168,124,.35);
+    padding-bottom: .2rem; transition: color .25s;
+  }
+  .review-google-link:hover { color: var(--cream); }
+
+  /* ── SOCIAL ── */
+  #social { background: var(--linen); padding: 5rem 4rem; text-align: center; }
+  .social-icons { display: flex; justify-content: center; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+  .social-btn {
+    display: flex; align-items: center; gap: .7rem;
+    padding: .9rem 2rem; border-radius: 6px;
+    font-size: .82rem; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; transition: transform .22s, box-shadow .22s;
+    font-weight: 500;
+  }
+  .social-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .social-btn.fb { background: #1877F2; color: #fff; }
+  .social-btn.ig { background: linear-gradient(135deg,#E1306C,#833AB4,#FD1D1D); color: #fff; }
+  .social-btn.tw { background: #000; color: #fff; }
+  .social-btn.wa { background: #25D366; color: #fff; }
+  .social-icon { width: 22px; height: 22px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--bark); padding: 6rem 4rem; }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
+  #contact .section-label { color: var(--sand); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-divider { background: linear-gradient(to right, var(--sand), transparent); }
+
+  .contact-info { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-info-item { display: flex; align-items: flex-start; gap: 1rem; }
+  .contact-info-icon {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(201,168,124,.15); display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-info-text { }
+  .contact-info-label { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; color: var(--clay); margin-bottom: .25rem; }
+  .contact-info-value { color: var(--linen); line-height: 1.6; font-size: .9rem; }
+  .contact-info-value a { color: var(--sand); text-decoration: none; }
+  .contact-info-value a:hover { text-decoration: underline; }
+
+  .contact-form { background: rgba(255,255,255,.06); border: 1px solid rgba(201,168,124,.18); border-radius: 12px; padding: 2.5rem; }
+  .form-title { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.3rem; margin-bottom: 1.8rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: .45rem; margin-bottom: 1.2rem; }
+  .form-group label { font-size: .73rem; letter-spacing: .12em; text-transform: uppercase; color: var(--clay); }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: rgba(244,237,224,.06); border: 1px solid rgba(201,168,124,.25);
+    border-radius: 5px; padding: .75rem 1rem;
+    color: var(--linen); font-family: 'Jost', sans-serif; font-size: .9rem;
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(201,168,124,.4); }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--clay); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--bark); }
+  .form-submit {
+    width: 100%;
+    background: var(--clay); color: var(--white);
+    padding: 1rem; border: none; border-radius: 5px;
+    font-family: 'Jost', sans-serif; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase;
+    cursor: pointer; transition: background .25s, transform .2s; margin-top: .5rem;
+  }
+  .form-submit:hover { background: var(--sand); transform: translateY(-2px); }
+  .form-success {
+    display: none; text-align: center; padding: 1.5rem;
+    color: var(--sand); font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(201,168,124,.6);
+    padding: 2.5rem 4rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--sand); margin-bottom: .5rem;
+  }
+  footer p { font-size: .78rem; line-height: 1.6; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: .4; }
+    50% { opacity: 1; }
+  }
+  @keyframes galleryScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; flex-direction: column; gap: 1.2rem; position: absolute; top: 100%; left: 0; right: 0; background: rgba(59,42,26,.97); padding: 1.5rem 2rem; }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+    .location-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    #facilities, #gallery, #location, #reviews, #social, #contact { padding: 4rem 1.5rem; }
+    #home { padding: 8rem 1.5rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home">Albatross<span>ways</span> Lodge</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#social">Social</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="leaf-ornament l1">🌿</div>
+  <div class="leaf-ornament l2">🍃</div>
+  <div class="hero-badge">Fourways · Sandton · South Africa</div>
+  <h1 class="hero-title">Where Comfort<br>Meets <em>Nature</em></h1>
+  <p class="hero-sub">A peaceful sanctuary in the heart of Fourways — offering warm hospitality, modern comforts, and a home away from home.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn-primary">Make an Enquiry</a>
+    <a href="#gallery" class="btn-outline">View Gallery</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Discover</span>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="reveal">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Comfortable Stays,<br>Thoughtful Facilities</h2>
+    <div class="section-divider"></div>
+    <p style="color:var(--soil);max-width:600px;line-height:1.8;">Albatrossways Lodge offers everything you need for a relaxing and convenient stay — from family rooms and shared kitchen facilities to outdoor spaces perfect for unwinding after a long day.</p>
+  </div>
+  <div class="facilities-grid reveal">
+    <div class="facility-card">
+      <div class="facility-icon">🏊</div>
+      <div class="facility-name">Outdoor Swimming Pool</div>
+      <div class="facility-desc">Refresh and relax in our beautiful outdoor pool surrounded by lush greenery.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">🔥</div>
+      <div class="facility-name">Outdoor Fireplace</div>
+      <div class="facility-desc">Gather around our inviting outdoor fireplace for warm evenings under the stars.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">🛋️</div>
+      <div class="facility-name">Guest Lounge</div>
+      <div class="facility-desc">A cozy lounge area to relax, socialise, or catch up on reading.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">🍳</div>
+      <div class="facility-name">Shared Kitchen</div>
+      <div class="facility-desc">Fully equipped shared kitchen facilities available for all guests.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">🌳</div>
+      <div class="facility-name">Picnic & Outdoor Area</div>
+      <div class="facility-desc">Beautiful outdoor seating and picnic areas perfect for families.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">👨‍👩‍👧‍👦</div>
+      <div class="facility-name">Family Rooms</div>
+      <div class="facility-desc">Spacious family rooms designed for comfortable stays with the whole family.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">📶</div>
+      <div class="facility-name">Free WiFi & Parking</div>
+      <div class="facility-desc">Stay connected with complimentary high-speed WiFi and free on-site parking.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">🕐</div>
+      <div class="facility-name">24-Hour Front Desk</div>
+      <div class="facility-desc">Our attentive staff are available around the clock for private check-in and check-out.</div>
+    </div>
+    <div class="facility-card">
+      <div class="facility-icon">🚭</div>
+      <div class="facility-name">Non-Smoking Rooms</div>
+      <div class="facility-desc">All guest rooms are non-smoking for a fresh, comfortable environment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-label">A Glimpse Inside</p>
+    <h2 class="section-title">Our Lodge Gallery</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="gallery-track-wrap">
+    <div class="gallery-track" id="galleryTrack">
+      <!-- Items duplicated for infinite scroll effect -->
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipP2c8in1ylfkbptuTC5A600oscXW4Twlnv48O9U=s680-w680-h510-rw" alt="Lodge view 1">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipOxNhBnywpNqurPOjsYowBjtvijSXlRhmQhGtQE=s680-w680-h510-rw" alt="Lodge view 2">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipNawaPU7rwTDC3JJhMPnEmjVi3GOnRSdqiE8Pvp=s680-w680-h510-rw" alt="Lodge view 3">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipMDI7-sfaMRlV8f8XVg7q6VA6omxHyA0rSSOrz0=s680-w680-h510-rw" alt="Lodge view 4">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipN3CZ223JBU0SKWrcDf_iPXqGnolGX6utG26mnF=s680-w680-h510-rw" alt="Lodge view 5">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipNqvEuzJWEn4U3rUvu3cBCsvTyIXIhYXmJ0bRGB=s680-w680-h510-rw" alt="Lodge view 6">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipOG22dlU8Rnd4sAG1o8urEzqIGsi6EXqAoTqwYq=s680-w680-h510-rw" alt="Lodge view 7">
+      </div>
+      <!-- Duplicated for seamless loop -->
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipP2c8in1ylfkbptuTC5A600oscXW4Twlnv48O9U=s680-w680-h510-rw" alt="Lodge view 1">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipOxNhBnywpNqurPOjsYowBjtvijSXlRhmQhGtQE=s680-w680-h510-rw" alt="Lodge view 2">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipNawaPU7rwTDC3JJhMPnEmjVi3GOnRSdqiE8Pvp=s680-w680-h510-rw" alt="Lodge view 3">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipMDI7-sfaMRlV8f8XVg7q6VA6omxHyA0rSSOrz0=s680-w680-h510-rw" alt="Lodge view 4">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipN3CZ223JBU0SKWrcDf_iPXqGnolGX6utG26mnF=s680-w680-h510-rw" alt="Lodge view 5">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipNqvEuzJWEn4U3rUvu3cBCsvTyIXIhYXmJ0bRGB=s680-w680-h510-rw" alt="Lodge view 6">
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="https://lh3.googleusercontent.com/p/AF1QipOG22dlU8Rnd4sAG1o8urEzqIGsi6EXqAoTqwYq=s680-w680-h510-rw" alt="Lodge view 7">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="location-inner">
+    <div class="reveal">
+      <p class="section-label">Find Us</p>
+      <h2 class="section-title">Prime Location,<br>Easy Access</h2>
+      <div class="section-divider"></div>
+      <div class="location-info">
+        <p>Albatrossways Lodge is nestled in the sought-after Fourways neighbourhood of Sandton — a location celebrated for its safety, convenience, and proximity to major attractions.</p>
+        <p>Our attentive staff and secure, welcoming environment make every stay memorable.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.5rem;">
+        <span class="location-pill">✈️ 16 km from Lanseria Airport</span>
+        <span class="location-pill">🏙️ Near Sandton City Mall</span>
+        <span class="location-pill">🚇 Gautrain Sandton Station</span>
+        <span class="location-pill">🎰 130 km from Montecasino</span>
+        <span class="location-pill">📍 43B Albatross Dr, Fourways</span>
+      </div>
+    </div>
+    <div class="map-embed reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3584.7!2d28.0135!3d-26.0190!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1e9573b68cf8cb19%3A0x1!2s43B+Albatross+Dr%2C+Fourways%2C+Sandton%2C+2059!5e0!3m2!1sen!2sza!4v1"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reveal" style="text-align:center;max-width:700px;margin:0 auto;">
+    <p class="section-label">Guest Experiences</p>
+    <h2 class="section-title">What Our Guests Say</h2>
+    <div class="section-divider" style="margin:0 auto 0;"></div>
+  </div>
+  <div class="reviews-grid reveal">
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely wonderful stay! The staff were incredibly attentive and welcoming. The outdoor fireplace in the evenings was a magical touch — we felt completely at home."</p>
+      <div class="review-author">
+        <div class="review-avatar">N</div>
+        <div>
+          <div class="review-name">Nomsa M.</div>
+          <div class="review-date">February 2025 · via Google</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The location is perfect — safe, quiet neighbourhood yet close to everything. Private check-in was seamless. Free parking and WiFi sealed the deal. Highly recommend!"</p>
+      <div class="review-author">
+        <div class="review-avatar">T</div>
+        <div>
+          <div class="review-name">Thabo K.</div>
+          <div class="review-date">January 2025 · via Google</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"Great family guesthouse! The family rooms were spacious and the kids loved the outdoor pool. The picnic area was a bonus. Will definitely come back with the family."</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Sipho & Family</div>
+          <div class="review-date">December 2024 · via Google</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Very clean, comfortable and affordable. The 24-hour front desk team was friendly and helpful throughout our entire stay. Perfect base for exploring Sandton."</p>
+      <div class="review-author">
+        <div class="review-avatar">A</div>
+        <div>
+          <div class="review-name">Amelia R.</div>
+          <div class="review-date">November 2024 · via Google</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;" class="reveal">
+    <a href="https://maps.app.goo.gl/ea1BeECESCvAt7Kq8" target="_blank" class="review-google-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      Read All Google Reviews
+    </a>
+    &nbsp;&nbsp;
+    <a href="https://maps.app.goo.gl/4hyaSzroYnsdYmuC6" target="_blank" class="review-google-link">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+        <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+        <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
+        <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+      </svg>
+      View on Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social">
+  <div class="reveal" style="text-align:center;max-width:600px;margin:0 auto;">
+    <p class="section-label">Follow Our Journey</p>
+    <h2 class="section-title" style="color:var(--bark);">Stay Connected</h2>
+    <div class="section-divider" style="margin:0 auto 2rem;"></div>
+    <p style="color:var(--soil);line-height:1.8;">Follow us on social media to stay updated on our latest news, special offers, and stunning views from the lodge. We love sharing the beauty of our little corner of Fourways.</p>
+  </div>
+  <div class="social-icons reveal">
+    <a href="https://www.facebook.com/" target="_blank" class="social-btn fb">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://www.instagram.com/" target="_blank" class="social-btn ig">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+    <a href="https://twitter.com/" target="_blank" class="social-btn tw">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      X (Twitter)
+    </a>
+    <a href="https://wa.me/27739116548" target="_blank" class="social-btn wa">
+      <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">We'd Love to<br>Hear From You</h2>
+      <div class="section-divider"></div>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div class="contact-info-text">
+            <div class="contact-info-label">Address</div>
+            <div class="contact-info-value">43B Albatross Dr, Fourways,<br>Sandton, 2059, South Africa</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📞</div>
+          <div class="contact-info-text">
+            <div class="contact-info-label">Phone</div>
+            <div class="contact-info-value"><a href="tel:+27739116548">073 911 6548</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">✉️</div>
+          <div class="contact-info-text">
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value"><a href="mailto:info@albatrossways.co.za">info@albatrossways.co.za</a></div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🕐</div>
+          <div class="contact-info-text">
+            <div class="contact-info-label">Front Desk</div>
+            <div class="contact-info-value">24 Hours · 7 Days a Week</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form reveal">
+      <div class="form-title">Send Us a Message</div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Jane" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+27 __ ___ ____">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Enquiry Type</label>
+          <select>
+            <option value="">Select…</option>
+            <option>Room Booking</option>
+            <option>General Enquiry</option>
+            <option>Group / Family Stay</option>
+            <option>Events / Functions</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about your stay requirements…"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Enquiry →</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        ✓ Thank you! We'll be in touch within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Albatrossways Lodge</div>
+  <p>43B Albatross Dr, Fourways, Sandton, 2059 · <a href="tel:+27739116548" style="color:var(--clay);">073 911 6548</a></p>
+  <p style="margin-top:.4rem;font-size:.72rem;">© 2025 Albatrossways Lodge. All rights reserved. · Fourways, Sandton, South Africa</p>
+</footer>
+
+<script>
+  // ── NAV toggle
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // ── Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ── Lightbox
+  function openLightbox(el) {
+    const src = el.querySelector('img').src;
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  // ── Contact form
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    this.style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  });
+
+  // ── Navbar shrink on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.padding = window.scrollY > 60 ? '.7rem 4rem' : '1.2rem 4rem';
+  });
+</script>
+</body>
+</html>
